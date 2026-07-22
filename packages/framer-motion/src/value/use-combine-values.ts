@@ -35,6 +35,8 @@ export function useCombineMotionValues<R>(
         const scheduleUpdate = () => frame.preRender(updateValue, false, true)
         const subscriptions = values.map((v) => v.on("change", scheduleUpdate))
 
+        updateValue()
+
         return () => {
             subscriptions.forEach((unsubscribe) => unsubscribe())
             cancelFrame(updateValue)

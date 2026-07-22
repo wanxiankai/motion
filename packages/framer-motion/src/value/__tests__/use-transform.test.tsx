@@ -19,6 +19,32 @@ describe("as function", () => {
             "transform: translateX(100px) translateY(-100px)"
         )
     })
+
+    test("syncs value when parent updates in a Strict Mode effect", async () => {
+        let latest = motionValue(0)
+
+        const Component = () => {
+            const x = useMotionValue(0)
+            const y = useTransform(x, (v) => v * 2)
+
+            latest = y
+
+            useEffect(() => {
+                x.set(10)
+            }, [])
+
+            return <motion.div style={{ x, y }} />
+        }
+
+        const { container } = render(<Component />)
+
+        await nextFrame()
+
+        expect(latest.get()).toBe(20)
+        expect(container.firstChild).toHaveStyle(
+            "transform: translateX(10px) translateY(20px)"
+        )
+    })
 })
 
 describe("as function with multiple values", () => {

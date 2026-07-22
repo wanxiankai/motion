@@ -9,6 +9,7 @@ Undocumented APIs should be considered internal and may change without warning.
 ### Fixed
 
 -   `animateView`: Cropped group layers now animate `border-radius` from the old to new radius.
+-   `useTransform`: Resync derived values updated during React Strict Mode effect replay.
 
 ## [12.42.1] 2026-06-30
 
