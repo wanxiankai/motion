@@ -13,6 +13,7 @@ Undocumented APIs should be considered internal and may change without warning.
 
 ### Fixed
 
+-   `AnimatePresence`: Complete propagated exits when nested instances have no children.
 -   `AnimatePresence`: Exiting children no longer interleave with entering children, which could reorder and remount children present in both renders.
 -   `motion`: Throw error when passing a custom `motion` component an incorrect `ref` type.
 

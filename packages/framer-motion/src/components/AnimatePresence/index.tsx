@@ -120,6 +120,13 @@ export const AnimatePresence = ({
         }
     }, [renderedChildren, presentKeys.length, presentKeys.join("-")])
 
+    useIsomorphicLayoutEffect(() => {
+        if (isParentPresent || renderedChildren.length) return
+
+        safeToRemove?.()
+        onExitComplete?.()
+    }, [isParentPresent, renderedChildren.length, safeToRemove, onExitComplete])
+
     const exitingChildren: any[] = []
 
     if (presentChildren !== diffedChildren) {

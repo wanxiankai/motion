@@ -1247,6 +1247,37 @@ describe("AnimatePresence with custom components", () => {
         })
     })
 
+    test("AnimatePresence - empty nested AnimatePresence should complete exit when propagate is true", async () => {
+        const onExitComplete = jest.fn()
+
+        const Component = ({ isVisible }: { isVisible: boolean }) => {
+            return (
+                <AnimatePresence onExitComplete={onExitComplete}>
+                    {isVisible ? (
+                        <motion.div
+                            data-testid="outer"
+                            exit={{ opacity: 0 }}
+                            transition={{ type: false }}
+                        >
+                            <AnimatePresence propagate />
+                        </motion.div>
+                    ) : null}
+                </AnimatePresence>
+            )
+        }
+
+        const { rerender, queryByTestId } = render(<Component isVisible />)
+
+        await act(async () => {
+            rerender(<Component isVisible={false} />)
+        })
+
+        await waitFor(() => {
+            expect(onExitComplete).toHaveBeenCalledTimes(1)
+            expect(queryByTestId("outer")).toBe(null)
+        })
+    })
+
     test("Removes exiting children during rapid key switches with dynamic custom variants", async () => {
         const variants: Variants = {
             enter: (custom: string) => ({
